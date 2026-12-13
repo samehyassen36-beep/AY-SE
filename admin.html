@@ -86,72 +86,34 @@
 
     <section id="admin-page-root" class="section">
       <div class="container">
-        <!-- 1. First-Time Admin Setup -->
-        <div id="admin-setup-gate" class="panel-card admin-pin-gate" hidden>
-          <span class="section-eyebrow">إعداد الأدمن لأول مرة</span>
-          <h2 class="panel-title">أنشئ كلمة مرور الأدمن الخاصة بك</h2>
-          <p class="section-subtitle" style="margin-bottom: 18px;">
-            ستكون أنت وحدك الأدمن المسؤول عن تعديل الأسعار والصور ورقم الموبايل واللينكات داخل الموقع.
-          </p>
-          <form id="admin-setup-form" class="form-stack" novalidate>
-            <div class="form-field">
-              <label for="admin-setup-pass" class="form-label">كلمة مرور الأدمن (4 أحرف أو أرقام على الأقل)</label>
-              <div class="password-input-wrap">
-                <input id="admin-setup-pass" type="password" class="form-control" dir="ltr" placeholder="اكتب كلمة المرور..." autocomplete="new-password" required>
-                <button type="button" class="password-toggle-btn" data-toggle-pass="admin-setup-pass">إظهار</button>
-              </div>
-              <span class="form-error"></span>
-            </div>
-            <div class="form-field">
-              <label for="admin-setup-confirm" class="form-label">تأكيد كلمة المرور</label>
-              <div class="password-input-wrap">
-                <input id="admin-setup-confirm" type="password" class="form-control" dir="ltr" placeholder="أعد كتابة كلمة المرور..." autocomplete="new-password" required>
-                <button type="button" class="password-toggle-btn" data-toggle-pass="admin-setup-confirm">إظهار</button>
-              </div>
-              <span class="form-error"></span>
-            </div>
-            <div class="form-field">
-              <label for="admin-setup-recovery" class="form-label">كلمة أمان لاستعادة الحساب إذا نسيت كلمة المرور</label>
-              <input id="admin-setup-recovery" type="text" class="form-control" placeholder="مثال: اسم مفضل أو رقم سري خاص بك" required>
-              <span class="form-error"></span>
-            </div>
-            <button type="submit" class="btn btn-primary btn-lg btn-block">تفعيل حساب الأدمن والدخول</button>
-          </form>
-        </div>
-
-        <!-- 2. Admin Login Gate -->
+        <!-- Admin Login Gate (Single Owner Account Only) -->
         <div id="admin-login-gate" class="panel-card admin-pin-gate" hidden>
           <span class="section-eyebrow">دخول المالك</span>
           <h2 class="panel-title">تسجيل دخول الأدمن</h2>
-          <p class="section-subtitle" style="margin-bottom: 18px;">أدخل كلمة مرور الأدمن الخاصة بك لفتح صلاحيات تعديل الموقع.</p>
+          <p class="section-subtitle" style="margin-bottom: 18px;">أدخل رقم الأدمن وكلمة السر الخاصة بك لفتح لوحة التحكم.</p>
+
+          <div id="admin-unconfigured-notice" class="notice-box notice-warning" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>لم يتم تثبيت رقم الأدمن وكلمة السر بعد. أرسل الرقم وكلمة السر المطلوبين لتفعيلهما فوراً.</span>
+          </div>
+
           <form id="admin-login-form" class="form-stack" novalidate>
             <div class="form-field">
-              <label for="admin-login-pass" class="form-label">كلمة مرور الأدمن</label>
+              <label for="admin-login-phone" class="form-label">رقم الأدمن</label>
+              <input id="admin-login-phone" type="tel" class="form-control" dir="ltr" placeholder="010XXXXXXXX" autocomplete="tel" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="admin-login-pass" class="form-label">كلمة السر</label>
               <div class="password-input-wrap">
-                <input id="admin-login-pass" type="password" class="form-control" dir="ltr" placeholder="أدخل كلمة المرور..." autocomplete="current-password" required>
+                <input id="admin-login-pass" type="password" class="form-control" dir="ltr" placeholder="أدخل كلمة السر..." autocomplete="current-password" required>
                 <button type="button" class="password-toggle-btn" data-toggle-pass="admin-login-pass">إظهار</button>
               </div>
               <span class="form-error"></span>
             </div>
             <button type="submit" class="btn btn-primary btn-lg btn-block">دخول الأدمن</button>
-            <button id="admin-forgot-toggle" type="button" class="btn btn-outline btn-sm btn-block">نسيت كلمة المرور؟</button>
-          </form>
-
-          <form id="admin-recover-form" class="form-stack" style="margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border-subtle);" hidden novalidate>
-            <div class="form-field">
-              <label for="admin-recover-word" class="form-label">أدخل كلمة الأمان التي حفظتها</label>
-              <input id="admin-recover-word" type="text" class="form-control" placeholder="كلمة الأمان..." required>
-              <span class="form-error"></span>
-            </div>
-            <div class="form-field">
-              <label for="admin-recover-newpass" class="form-label">كلمة المرور الجديدة</label>
-              <div class="password-input-wrap">
-                <input id="admin-recover-newpass" type="password" class="form-control" dir="ltr" placeholder="4 أحرف أو أرقام على الأقل" required>
-                <button type="button" class="password-toggle-btn" data-toggle-pass="admin-recover-newpass">إظهار</button>
-              </div>
-              <span class="form-error"></span>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">إعادة تعيين كلمة المرور والدخول</button>
           </form>
         </div>
 
@@ -430,38 +392,21 @@
             </div>
           </section>
 
-          <!-- Panel 4: Admin Security & Backups -->
+          <!-- Panel 4: Backups & Export -->
           <section class="admin-panel" data-admin-panel="security" hidden>
-            <div class="two-col-layout">
-              <div class="panel-card">
-                <h2 class="panel-title">تغيير كلمة مرور الأدمن</h2>
-                <form id="admin-set-pin-form" class="form-stack">
-                  <div class="form-field">
-                    <label for="admin-new-pin" class="form-label">كلمة المرور الجديدة</label>
-                    <input id="admin-new-pin" type="password" class="form-control" placeholder="4 أحرف أو أرقام على الأقل" required>
-                  </div>
-                  <div class="form-field">
-                    <label for="admin-new-pin-confirm" class="form-label">تأكيد كلمة المرور الجديدة</label>
-                    <input id="admin-new-pin-confirm" type="password" class="form-control" placeholder="أعد كتابة كلمة المرور" required>
-                  </div>
-                  <button type="submit" class="btn btn-primary">تحديث كلمة المرور</button>
-                </form>
-              </div>
-
-              <div class="panel-card">
-                <h2 class="panel-title">حفظ نسخة احتياطية أو نشر التعديلات</h2>
-                <p class="section-subtitle" style="margin-bottom: 16px;">
-                  تُحفظ تعديلاتك تلقائياً في متصفحك. إذا أردت الاحتفاظ بنسخة احتياطية أو تثبيت التعديلات عند رفع الموقع على استضافة أخرى، استخدم الأزرار التالية:
-                </p>
-                <div class="form-stack">
-                  <button id="admin-download-js-btn" type="button" class="btn btn-primary">تنزيل ملف البيانات الجاهز (products.js)</button>
-                  <button id="admin-export-json-btn" type="button" class="btn btn-secondary">حفظ نسخة احتياطية (JSON)</button>
-                  <label class="btn btn-outline" for="admin-import-json-input" style="cursor:pointer;">
-                    استرجاع نسخة احتياطية (JSON)
-                    <input id="admin-import-json-input" type="file" accept="application/json,.json" hidden>
-                  </label>
-                  <button id="admin-reset-all-btn" type="button" class="btn btn-danger">استعادة الإعدادات الافتراضية للمتجر</button>
-                </div>
+            <div class="panel-card" style="max-width: 640px;">
+              <h2 class="panel-title">حفظ نسخة احتياطية أو نشر التعديلات</h2>
+              <p class="section-subtitle" style="margin-bottom: 16px;">
+                حساب الأدمن مقيد برقم واحد وكلمة سر واحدة فقط بدون إمكانية إنشاء حسابات جديدة لأي زائر. تُحفظ تعديلاتك تلقائياً في المتصفح، ويمكنك حفظ نسخة احتياطية أو تنزيل ملف البيانات الجاهز من هنا:
+              </p>
+              <div class="form-stack">
+                <button id="admin-download-js-btn" type="button" class="btn btn-primary">تنزيل ملف البيانات الجاهز (products.js)</button>
+                <button id="admin-export-json-btn" type="button" class="btn btn-secondary">حفظ نسخة احتياطية (JSON)</button>
+                <label class="btn btn-outline" for="admin-import-json-input" style="cursor:pointer;">
+                  استرجاع نسخة احتياطية (JSON)
+                  <input id="admin-import-json-input" type="file" accept="application/json,.json" hidden>
+                </label>
+                <button id="admin-reset-all-btn" type="button" class="btn btn-danger">استعادة الإعدادات الافتراضية للمتجر</button>
               </div>
             </div>
           </section>
